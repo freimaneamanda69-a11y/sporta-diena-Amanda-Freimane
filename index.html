@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sporta dienas ātruma kalkulators</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 380px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1e293b;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+        .preset-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .preset-btn {
+            flex: 1;
+            padding: 10px 5px;
+            background-color: #e2e8f0;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+        }
+        .preset-btn:active {
+            background-color: #cbd5e1;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button.calc-btn {
+            flex: 2;
+            padding: 14px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button.calc-btn:active {
+            background-color: #1d4ed8;
+        }
+        button.clear-btn {
+            flex: 1;
+            padding: 14px;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .error {
+            color: #dc2626;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            text-align: center;
+            min-height: 20px;
+        }
+        .result-footer {
+            margin-top: 15px;
+            padding: 16px;
+            background-color: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .result-label {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .result-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🏃 Ātruma kalkulators</h2>
+
+    <div class="input-group">
+        <label for="distance">Distance (metros):</label>
+        <div class="preset-buttons">
+            <button type="button" class="preset-btn" data-dist="60">60 m</button>
+            <button type="button" class="preset-btn" data-dist="100">100 m</button>
+            <button type="button" class="preset-btn" data-dist="400">400 m</button>
+            <button type="button" class="preset-btn" data-dist="1000">1000 m</button>
+        </div>
+        <input type="text" id="distance" placeholder="Piem., 100" inputmode="decimal" autocomplete="off">
+    </div>
+
+    <div class="input-group">
+        <label for="time">Laiks (sekundēs):</label>
+        <input type="text" id="time" placeholder="Piem., 14.52" inputmode="decimal" autocomplete="off">
+    </div>
+
+    <div class="actions">
+        <button type="button" class="calc-btn" id="calcBtn">Aprēķināt</button>
+        <button type="button" class="clear-btn" id="clearBtn">Notīrīt</button>
+    </div>
+
+    <div id="errorMsg" class="error"></div>
+
+    <!-- Vienmēr redzams rezultāts pašā apakšā -->
+    <div class="result-footer">
+        <div class="result-label">Vidējais ātrums:</div>
+        <div class="result-value" id="speedMs">0.00 m/s</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
